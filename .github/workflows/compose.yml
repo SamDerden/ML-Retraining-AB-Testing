@@ -1,0 +1,31 @@
+name: Docker Compose smoke
+on:
+  workflow_dispatch:
+  push:
+    paths: [Dockerfile, compose.yaml, requirements-ml.txt, scripts/airflow-compose.sh, .github/workflows/compose.yml]
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure disposable local services
+        run: |
+          cp .env.example .env
+          sed -i "s/^AIRFLOW_ADMIN_PASSWORD=.*/AIRFLOW_ADMIN_PASSWORD=$(openssl rand -hex 16)/;s/^AB_ADMIN_TOKEN=.*/AB_ADMIN_TOKEN=$(openssl rand -hex 16)/;s/^AB_LOG_SECRET=.*/AB_LOG_SECRET=$(openssl rand -hex 16)/" .env
+          docker compose config --quiet
+      - name: Start Tracking and Airflow from the image
+        run: docker compose up -d --wait --wait-timeout 180 --build mlflow airflow
+      - name: Prepare data and serve registered baseline
+        run: |
+          docker compose run --rm --no-deps mlflow /opt/ml/bin/python -m src.data
+          docker compose run --rm --no-deps mlflow /opt/ml/bin/python -m src.training baseline
+          docker compose up -d --wait --wait-timeout 120 flask
+          curl -fsS http://localhost:5000/health
+          curl -fsS http://localhost:8080/health
+          curl -fsS http://localhost:8000/health
+      - name: Stop temporary stack
+        if: always()
+        run: docker compose down

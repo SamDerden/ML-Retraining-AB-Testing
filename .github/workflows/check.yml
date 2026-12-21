@@ -1,5 +1,10 @@
 name: Проверка MLOps
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    paths-ignore: ['docs/**', 'reports/**', 'README.md', '.github/workflows/compose.yml']
+  pull_request:
+    paths-ignore: ['docs/**', 'reports/**', 'README.md', '.github/workflows/compose.yml']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
