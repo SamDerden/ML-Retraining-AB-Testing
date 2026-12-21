@@ -1,0 +1,49 @@
+{
+  "scenario": "drift",
+  "threshold": 0.2,
+  "n_reference": 8880,
+  "n_current": 500,
+  "features": [
+    {
+      "feature": "AGE",
+      "psi": 0.1322859979952792,
+      "ks_statistic": 0.17123873873873874,
+      "ks_p": 1.3275199034899068e-12,
+      "mean_ref": 35.39099099099099,
+      "mean_current": 37.708,
+      "median_ref": 34.0,
+      "median_current": 38.0
+    },
+    {
+      "feature": "LIMIT_BAL",
+      "psi": 0.08219984173196535,
+      "ks_statistic": 0.12863063063063063,
+      "ks_p": 2.744853043821933e-07,
+      "mean_ref": 165788.51351351352,
+      "mean_current": 134620.0,
+      "median_ref": 140000.0,
+      "median_current": 90000.0
+    },
+    {
+      "feature": "PAY_0",
+      "psi": 0.46249661191081537,
+      "ks_statistic": 0.24567567567567566,
+      "ks_p": 1.2482114783272286e-25,
+      "mean_ref": -0.015540540540540541,
+      "mean_current": 0.682,
+      "median_ref": 0.0,
+      "median_current": 0.0
+    },
+    {
+      "feature": "BILL_AMT1",
+      "psi": 0.20041046623748726,
+      "ks_statistic": 0.1867972972972973,
+      "ks_p": 6.269473639181151e-15,
+      "mean_ref": 51010.99943693694,
+      "mean_current": 76316.082,
+      "median_ref": 22629.0,
+      "median_current": 45909.5
+    }
+  ],
+  "trigger": true
+}

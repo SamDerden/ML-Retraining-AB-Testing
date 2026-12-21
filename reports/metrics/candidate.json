@@ -1,0 +1,96 @@
+{
+  "run_id": "8ea5fc8bd62e42ba8e0812cb4fab3299",
+  "version": "2",
+  "model_name": "credit-risk",
+  "train_n": 4500,
+  "validation_n": 2400,
+  "validation": {
+    "accuracy": 0.8020833333333334,
+    "precision": 0.655860349127182,
+    "recall": 0.43833333333333335,
+    "f1": 0.5254745254745254,
+    "roc_auc": 0.7687379629629629,
+    "confusion_matrix": [
+      [
+        1662,
+        138
+      ],
+      [
+        337,
+        263
+      ]
+    ]
+  },
+  "train_sha256": "d69b7dd1c701d609be5207164dc125b525c844c69a1d1de15a4e2bd5dbadb0e9",
+  "validation_sha256": "737c744867ca31b04edc7c93de668f60978519e4132e41af900b6a38f817ea12",
+  "seed": 42,
+  "threshold": 0.5,
+  "registry_reload_max_probability_delta": 0.0,
+  "estimator": "GradientBoostingClassifier",
+  "hyperparameters": {
+    "ccp_alpha": 0.0,
+    "criterion": "friedman_mse",
+    "init": null,
+    "learning_rate": 0.1,
+    "loss": "log_loss",
+    "max_depth": 3,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "n_estimators": 100,
+    "n_iter_no_change": null,
+    "random_state": 42,
+    "subsample": 1.0,
+    "tol": 0.0001,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "cv_folds": 3,
+  "ranking_metric": "F1",
+  "workflow_run_id": "manual__2026-12-21T12:00:00+00:00",
+  "algorithms_requested": [
+    "lr",
+    "dt",
+    "rf",
+    "et",
+    "gbc",
+    "ada",
+    "catboost",
+    "xgboost",
+    "lightgbm"
+  ],
+  "algorithms_ranked": [
+    "gbc",
+    "catboost",
+    "rf",
+    "lightgbm",
+    "xgboost",
+    "ada",
+    "et",
+    "dt",
+    "lr"
+  ],
+  "algorithms_not_ranked": [],
+  "automl_experiment_id": "2",
+  "automl_run_ids": [
+    "97f750c563cb47ad8a06cfe74ad06bf6",
+    "6d053a24b28c4ee2810188054e68710b",
+    "6666266ce7074ad48fd94593f10c1b92",
+    "29fb4df58d8b4dd280bf5857cb8d715d",
+    "83160f11ad554ac9841f743c3c846f53",
+    "3eb3c4e5d04d481da6540d2c2c259eff",
+    "eaf21c0c5c5c47c4b1dd0fc195f75cdd",
+    "69cb2e259e98462aac9602638875e194",
+    "b5d44f9c166d44f8b7ffb481f035cca6",
+    "8ac60417fd224276b14446be0d4cf769"
+  ],
+  "quality_gate": {
+    "passed": true,
+    "min_f1": 0.35,
+    "min_roc_auc": 0.65
+  }
+}

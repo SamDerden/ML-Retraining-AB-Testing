@@ -45,8 +45,13 @@ def main(argv=None):
     v = ab["versions"]
     a,b = [ab["groups"][g] for g in "AB"]
     title = f"# A/B-эксперимент кредитной модели: {de['decision']}"
+    rationale = de["reason"]
+    if de["decision"] == "KEEP" and not de["guardrails"]["no_fnr_regression"]:
+        delta_fnr = (b["fnr"]-a["fnr"])*100
+        rationale = (f"Оставляем A: B пропускает на {fmt(delta_fnr,2)} п. п. больше дефолтов, "
+                     "что превышает заранее установленную границу в 5 п. п.")
     lines = [
-        title, "", de["reason"], "",
+        title, "", rationale, "",
         f"Сравнивались зарегистрированные версии A (champion) **{v['A']}** и B (challenger) **{v['B']}**. "
         f"В исследовании `{ab['study']}` выполнено **{fmt(ab['n_unique'])}** независимых HTTP-запросов по "
         f"отложенным наблюдениям UCI, без повторного использования одной строки. План: {100-ab['b_pct']}/{ab['b_pct']}. "
@@ -61,7 +66,11 @@ def main(argv=None):
     for row in cmp.itertuples(index=False):
         rel = fmt(row.relative_delta*100,2)+"%" if not pd.isna(row.relative_delta) else "—"
         lines.append(f"| {LABELS.get(row.metric,row.metric)} | {fmt(row.A)} | {fmt(row.B)} | {fmt(row.delta)} | {rel} | {row.conclusion} |")
-    lines += ["", f"Матрицы ошибок в порядке строк (факт 0/1) и столбцов (прогноз 0/1): "
+    lines += ["", f"**Почему Accuracy недостаточно.** Доля дефолтов ниже доли надёжных заёмщиков. "
+              f"Из-за этого выигрыш по большинству может увеличить Accuracy, хотя пропускаются дефолты. "
+              f"Здесь основная метрика F1 A = {fmt(a['f1'])}, B = {fmt(b['f1'])}; "
+              f"Recall A = {fmt(a['recall']*100,2)}%, B = {fmt(b['recall']*100,2)}%.", "",
+              f"Матрицы ошибок в порядке строк (факт 0/1) и столбцов (прогноз 0/1): "
               f"A = `{a['confusion_matrix']}`; B = `{b['confusion_matrix']}`.", "",
               "Графики: [метрики](reports/figures/ab_quality.png) · [ROC](reports/figures/ab_roc.png) · "
               "[матрицы ошибок](reports/figures/ab_confusion.png) · [трафик](reports/figures/ab_traffic.png) · "

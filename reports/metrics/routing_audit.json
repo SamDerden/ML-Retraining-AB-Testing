@@ -1,0 +1,29 @@
+[
+  {
+    "b_pct": 50,
+    "counts": {
+      "A": 140,
+      "B": 160
+    },
+    "sample_ratio_p": 0.24821307898992026,
+    "sticky": true
+  },
+  {
+    "b_pct": 30,
+    "counts": {
+      "A": 203,
+      "B": 97
+    },
+    "sample_ratio_p": 0.3778216371000638,
+    "sticky": true
+  },
+  {
+    "b_pct": 10,
+    "counts": {
+      "A": 260,
+      "B": 40
+    },
+    "sample_ratio_p": 0.05429182836685469,
+    "sticky": true
+  }
+]

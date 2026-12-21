@@ -1,0 +1,122 @@
+{
+  "manual__2026-12-20T00:00:00+00:00": {
+    "dag_run": {
+      "dag_id": "credit_retraining_ab",
+      "run_id": "manual__2026-12-20T00:00:00+00:00",
+      "state": "success",
+      "run_type": "manual"
+    },
+    "tasks": [
+      {
+        "task_id": "measure_psi",
+        "state": "success",
+        "try_number": 1
+      },
+      {
+        "task_id": "threshold_branch",
+        "state": "success",
+        "try_number": 1
+      },
+      {
+        "task_id": "skip_retraining",
+        "state": "success",
+        "try_number": 1
+      },
+      {
+        "task_id": "finish",
+        "state": "success",
+        "try_number": 1
+      },
+      {
+        "task_id": "retrain_candidate",
+        "state": "skipped",
+        "try_number": 0
+      },
+      {
+        "task_id": "register_candidate",
+        "state": "skipped",
+        "try_number": 0
+      }
+    ]
+  },
+  "manual__2026-12-21T00:00:00+00:00": {
+    "dag_run": {
+      "dag_id": "credit_retraining_ab",
+      "run_id": "manual__2026-12-21T00:00:00+00:00",
+      "state": "failed",
+      "run_type": "manual"
+    },
+    "tasks": [
+      {
+        "task_id": "measure_psi",
+        "state": "success",
+        "try_number": 1
+      },
+      {
+        "task_id": "threshold_branch",
+        "state": "success",
+        "try_number": 1
+      },
+      {
+        "task_id": "retrain_candidate",
+        "state": "failed",
+        "try_number": 2
+      },
+      {
+        "task_id": "skip_retraining",
+        "state": "skipped",
+        "try_number": 0
+      },
+      {
+        "task_id": "register_candidate",
+        "state": "upstream_failed",
+        "try_number": 0
+      },
+      {
+        "task_id": "finish",
+        "state": "upstream_failed",
+        "try_number": 0
+      }
+    ]
+  },
+  "manual__2026-12-21T12:00:00+00:00": {
+    "dag_run": {
+      "dag_id": "credit_retraining_ab",
+      "run_id": "manual__2026-12-21T12:00:00+00:00",
+      "state": "success",
+      "run_type": "manual"
+    },
+    "tasks": [
+      {
+        "task_id": "measure_psi",
+        "state": "success",
+        "try_number": 1
+      },
+      {
+        "task_id": "threshold_branch",
+        "state": "success",
+        "try_number": 1
+      },
+      {
+        "task_id": "retrain_candidate",
+        "state": "success",
+        "try_number": 1
+      },
+      {
+        "task_id": "register_candidate",
+        "state": "success",
+        "try_number": 1
+      },
+      {
+        "task_id": "finish",
+        "state": "success",
+        "try_number": 1
+      },
+      {
+        "task_id": "skip_retraining",
+        "state": "skipped",
+        "try_number": 0
+      }
+    ]
+  }
+}

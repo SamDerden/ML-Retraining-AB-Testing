@@ -1,0 +1,80 @@
+{
+  "source": "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip",
+  "doi": "10.24432/C55S3H",
+  "license": "CC BY 4.0",
+  "archive_sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+  "seed": 42,
+  "source_rows": 30000,
+  "source_feature_count": 23,
+  "source_missing_cells": 0,
+  "source_default": 6636,
+  "excluded_duplicate_rows": 397,
+  "conflicting_duplicate_groups": 76,
+  "retained_unique_rows": 29603,
+  "features": [
+    "LIMIT_BAL",
+    "AGE",
+    "PAY_0",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6"
+  ],
+  "unused_columns": [
+    "ID",
+    "SEX",
+    "EDUCATION",
+    "MARRIAGE"
+  ],
+  "partitions": {
+    "baseline_train": {
+      "rows": 8880,
+      "defaults": 1948,
+      "default_rate": 0.21936936936936938,
+      "sha256_csv": "6852389b11a633bc5635e48168cc187bdfc419df11e4870c47e575a46d507109"
+    },
+    "control": {
+      "rows": 2960,
+      "defaults": 649,
+      "default_rate": 0.21925675675675677,
+      "sha256_csv": "1240d2990a7ede1976cdffb4ea115a95520d200e8a700e858437763e0e5ddb3e"
+    },
+    "drift": {
+      "rows": 500,
+      "defaults": 163,
+      "default_rate": 0.326,
+      "sha256_csv": "e7bdca9701239f24153b7c530c3b6531810f416ebe722957c322fb99db5fe30d"
+    },
+    "retrain": {
+      "rows": 4500,
+      "defaults": 1104,
+      "default_rate": 0.24533333333333332,
+      "sha256_csv": "d69b7dd1c701d609be5207164dc125b525c844c69a1d1de15a4e2bd5dbadb0e9"
+    },
+    "validation": {
+      "rows": 2400,
+      "defaults": 600,
+      "default_rate": 0.25,
+      "sha256_csv": "737c744867ca31b04edc7c93de668f60978519e4132e41af900b6a38f817ea12"
+    },
+    "ab": {
+      "rows": 6800,
+      "defaults": 1553,
+      "default_rate": 0.22838235294117648,
+      "sha256_csv": "ce6c2f36a325430da65eb8d7dbcf3454fc8274c2d42dd5cc4409b65ae0ed4b14"
+    }
+  }
+}

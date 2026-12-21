@@ -1,0 +1,149 @@
+{
+  "study": "credit-v1",
+  "b_pct": 50,
+  "versions": {
+    "A": "1",
+    "B": "2"
+  },
+  "groups": {
+    "A": {
+      "n": 3438,
+      "requests": 3438,
+      "errors": 831,
+      "http_errors": 0,
+      "missing_labels": 0,
+      "accuracy": 0.7582897033158813,
+      "precision": 0.47262247838616717,
+      "recall": 0.6356589147286822,
+      "f1": 0.5421487603305785,
+      "roc_auc": 0.7860168792823833,
+      "fpr": 0.20608108108108109,
+      "fnr": 0.3643410852713178,
+      "mean_latency_ms": 18.816500077371344,
+      "p95_latency_ms": 36.287136700059335,
+      "http_error_rate": 0.0,
+      "approval_rate": 0.6972076788830716,
+      "approved_default_rate": 0.11764705882352941,
+      "reliable_approval_rate": 0.793918918918919,
+      "reliable_rejected_rate": 0.20608108108108109,
+      "risk_approved_rate": 0.3643410852713178,
+      "revenue_proxy": 20.50610820244328,
+      "ecl_proxy": 41.01221640488656,
+      "confusion_matrix": [
+        [
+          2115,
+          549
+        ],
+        [
+          282,
+          492
+        ]
+      ]
+    },
+    "B": {
+      "n": 3362,
+      "requests": 3362,
+      "errors": 644,
+      "http_errors": 0,
+      "missing_labels": 0,
+      "accuracy": 0.8084473527662106,
+      "precision": 0.6496674057649667,
+      "recall": 0.3761232349165597,
+      "f1": 0.4764227642276423,
+      "roc_auc": 0.7809437832137354,
+      "fpr": 0.061169183120402634,
+      "fnr": 0.6238767650834403,
+      "mean_latency_ms": 20.787248473824533,
+      "p95_latency_ms": 38.44612030005689,
+      "http_error_rate": 0.0,
+      "approval_rate": 0.8658536585365854,
+      "approved_default_rate": 0.16695293713500514,
+      "reliable_approval_rate": 0.9388308168795974,
+      "reliable_rejected_rate": 0.061169183120402634,
+      "risk_approved_rate": 0.6238767650834403,
+      "revenue_proxy": -0.148720999405116,
+      "ecl_proxy": 72.27840571088637,
+      "confusion_matrix": [
+        [
+          2425,
+          158
+        ],
+        [
+          486,
+          293
+        ]
+      ]
+    }
+  },
+  "test_sha256": "ce6c2f36a325430da65eb8d7dbcf3454fc8274c2d42dd5cc4409b65ae0ed4b14",
+  "client_workers": 8,
+  "n_unique": 6800,
+  "primary": "binary F1 on class 1",
+  "decision": "KEEP",
+  "statistical_tests": [
+    {
+      "name": "F1",
+      "method": "Independent bootstrap (2000)",
+      "h0": "F1 B = F1 A",
+      "h1": "F1 B ≠ F1 A",
+      "n_A": 3438,
+      "n_B": 3362,
+      "effect": -0.06572599610293617,
+      "statistic": -0.06572599610293617,
+      "p_value": 0.001999000499750125,
+      "ci95_low": -0.1105490480094644,
+      "ci95_high": -0.022782803211834627,
+      "alpha": 0.05,
+      "decision": "H0 отклоняется",
+      "caveat": "Интервал эффекта определяет решение."
+    },
+    {
+      "name": "Accuracy",
+      "method": "Pearson chi-square; Newcombe–Wilson CI",
+      "h0": "Accuracy B = Accuracy A",
+      "h1": "Accuracy B ≠ Accuracy A",
+      "n_A": 3438,
+      "n_B": 3362,
+      "effect": 0.0501576494503293,
+      "statistic": 25.175332401118247,
+      "p_value": 5.234749174513172e-07,
+      "ci95_low": 0.03059136081199192,
+      "ci95_high": 0.06966684459653866,
+      "alpha": 0.05,
+      "decision": "H0 отклоняется",
+      "caveat": null
+    },
+    {
+      "name": "Revenue proxy",
+      "method": "Welch t-test",
+      "h0": "Средний результат B = A",
+      "h1": "Средний результат B ≠ A",
+      "n_A": 3438,
+      "n_B": 3362,
+      "effect": -20.654829201848397,
+      "statistic": -4.558287133751629,
+      "p_value": 5.253986163682346e-06,
+      "ci95_low": -29.537649792893397,
+      "ci95_high": -11.772008610803399,
+      "alpha": 0.05,
+      "decision": "H0 отклоняется",
+      "caveat": "Условные единицы на заявку; не фактическая выручка."
+    },
+    {
+      "name": "SRM",
+      "method": "Pearson goodness-of-fit; Wilson CI",
+      "h0": "Доля B = 50%",
+      "h1": "Доля B ≠ 50%",
+      "n_A": 3438,
+      "n_B": 3362,
+      "effect": -0.005588235294117672,
+      "statistic": 0.8494117647058823,
+      "p_value": 0.35671879993880407,
+      "ci95_low": -0.017465010443726003,
+      "ci95_high": 0.006294850107101402,
+      "alpha": 0.05,
+      "decision": "Нет оснований отклонить H0",
+      "caveat": "Эффект и границы интервала выражены как отклонение доли B от целевой."
+    }
+  ]
+}

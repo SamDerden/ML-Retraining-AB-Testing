@@ -159,7 +159,7 @@ def main(argv=None):
     cli.add_argument("--url", default=os.getenv("AB_URL", "http://127.0.0.1:8000"))
     cli.add_argument("--study", default="credit-v1")
     cli.add_argument("--b-pct", type=int, default=50)
-    cli.add_argument("--workers", type=int, default=12)
+    cli.add_argument("--workers", type=int, default=8)
     cli.add_argument("--routing-probes", type=int, default=300)
     cli.add_argument("--data", type=Path, default=Path(DATA)/"ab.csv")
     cli.add_argument("--out", type=Path, default=Path(OUTPUT))
@@ -226,7 +226,7 @@ def main(argv=None):
             tests = inference_statistics(frames, groups, args.b_pct)
             decision = decide(groups, tests, versions, args.study, args.b_pct)
             aggregates = dict(study=args.study, b_pct=args.b_pct, versions=versions, groups=groups,
-                              test_sha256=split_sha256,
+                              test_sha256=split_sha256, client_workers=args.workers,
                               n_unique=len(logs), primary="binary F1 on class 1", decision=decision["decision"], statistical_tests=tests)
             pd.DataFrame(comparison(groups)).to_csv(args.out/"ab_comparison.csv", index=False)
             pd.DataFrame(tests).to_csv(args.out/"ab_tests.csv", index=False)

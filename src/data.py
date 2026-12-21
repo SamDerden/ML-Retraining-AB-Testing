@@ -13,6 +13,20 @@ from .common import DATA, OUTPUT, SEED, FEATURES
 
 SOURCE = "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip"
 
+def write_profile(source):
+    """Агрегаты для EDA без публикации индивидуальных наблюдений."""
+    numeric = source[FEATURES].describe().T
+    numeric["missing"] = source[FEATURES].isna().sum()
+    numeric["unique"] = source[FEATURES].nunique()
+    numeric.index.name = "feature"
+    numeric.to_csv(OUTPUT / "eda_numeric.csv")
+    categorical = []
+    for field in ("SEX", "EDUCATION", "MARRIAGE", "PAY_0", source.columns[-1]):
+        for value, n in source[field].value_counts(dropna=False).sort_index().items():
+            categorical.append({"feature":field,"value":value,"count":n,"share":n/len(source)})
+    pd.DataFrame(categorical).to_csv(OUTPUT / "eda_categorical.csv", index=False)
+
+
 def prepare(archive=None):
     if archive:
         raw = archive.read_bytes()
@@ -51,6 +65,7 @@ def prepare(archive=None):
         "ab": shifted(ab_pool, 6800, SEED+8)}
     DATA.mkdir(parents=True, exist_ok=True)
     OUTPUT.mkdir(parents=True, exist_ok=True)
+    write_profile(source)
     ids = set()
     for name, split in partitions.items():
         assert not ids.intersection(split.id)

@@ -1,0 +1,10 @@
+algorithm_id,Model,Accuracy,AUC,Recall,Prec.,F1,Kappa,MCC,TT (Sec)
+gbc,Gradient Boosting Classifier,0.7971,0.7603,0.3949,0.6458,0.4894,0.3715,0.3896,1.41
+catboost,CatBoost Classifier,0.7944,0.7654,0.3913,0.6336,0.4833,0.3637,0.3805,3.8367
+rf,Random Forest Classifier,0.7927,0.7528,0.394,0.6251,0.4828,0.3613,0.3767,0.96
+lightgbm,Light Gradient Boosting Machine,0.7898,0.7448,0.3931,0.6134,0.4789,0.3549,0.3689,0.2033
+xgboost,Extreme Gradient Boosting,0.7807,0.7408,0.4049,0.5758,0.4752,0.3419,0.3505,0.2267
+ada,Ada Boost Classifier,0.7956,0.7424,0.3759,0.644,0.4742,0.358,0.3783,0.3567
+et,Extra Trees Classifier,0.7876,0.74,0.3904,0.6054,0.4741,0.3487,0.3622,0.45
+dt,Decision Tree Classifier,0.6989,0.6033,0.4158,0.3931,0.4039,0.2028,0.203,0.1067
+lr,Logistic Regression,0.7851,0.6994,0.2527,0.6636,0.3647,0.266,0.3114,0.2933

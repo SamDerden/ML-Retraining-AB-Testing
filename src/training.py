@@ -159,6 +159,22 @@ def automl_logs():
             raise
 
 
+def complete_run_params(c, runs, configured):
+    """Preserve configured estimator params when PyCaret auto-log cannot read them.
+
+    With cross_validate(refit=False) CatBoost's unfitted fold template raises
+    get_all_params(); get_params() on the same container configuration is valid.
+    This fills configuration metadata, not metrics, and records the origin.
+    """
+    for run in runs:
+        params = configured.get(run.info.run_name)
+        if params and not run.data.params and "F1" in run.data.metrics:
+            for name, value in params.items():
+                c.log_param(run.info.run_id, name, value)
+            c.set_tag(run.info.run_id, "params_source", "pycaret_estimator_container")
+    return [c.get_run(run.info.run_id) for run in runs]
+
+
 def fit_candidate(train, val, hashes):
     import joblib
     from pycaret.classification import ClassificationExperiment
@@ -209,10 +225,18 @@ def fit_candidate(train, val, hashes):
     c = client()
     exp_info = c.get_experiment_by_name(experiment_name)
     runs = c.search_runs([exp_info.experiment_id], filter_string=f"attributes.start_time >= {started_ms}", max_results=1000)
+    configured = {
+        str(board.loc[alg_id, "Model"]): exp._all_models[alg_id].class_def(
+            **exp._all_models[alg_id].args
+        ).get_params()
+        for alg_id in board.index
+    }
+    runs = complete_run_params(c, runs, configured)
     run_rows = [{
         "run_id": run.info.run_id, "status": run.info.status, "run_name": run.info.run_name,
         "start_time": run.info.start_time, "end_time": run.info.end_time,
         "params": run.data.params, "metrics": run.data.metrics,
+        "params_source": run.data.tags.get("params_source", "pycaret_auto_log"),
     } for run in runs]
     runs_path = OUTPUT / "automl_runs.json"
     json_file(runs_path, run_rows)

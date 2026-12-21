@@ -1,0 +1,40 @@
+{
+  "run_id": "745f6136b33b481992b3c355f7fb38a7",
+  "version": "1",
+  "model_name": "credit-risk",
+  "train_n": 8880,
+  "validation_n": 2400,
+  "validation": {
+    "accuracy": 0.74125,
+    "precision": 0.48714810281517745,
+    "recall": 0.6633333333333333,
+    "f1": 0.5617501764290755,
+    "roc_auc": 0.7701407407407408,
+    "confusion_matrix": [
+      [
+        1381,
+        419
+      ],
+      [
+        202,
+        398
+      ]
+    ]
+  },
+  "train_sha256": "6852389b11a633bc5635e48168cc187bdfc419df11e4870c47e575a46d507109",
+  "validation_sha256": "737c744867ca31b04edc7c93de668f60978519e4132e41af900b6a38f817ea12",
+  "seed": 42,
+  "threshold": 0.5,
+  "estimator": "CatBoostClassifier",
+  "hyperparameters": {
+    "iterations": 250,
+    "learning_rate": 0.05,
+    "depth": 5,
+    "thread_count": 2,
+    "random_seed": 42,
+    "verbose": false,
+    "auto_class_weights": "Balanced",
+    "allow_writing_files": false
+  },
+  "champion_version": "1"
+}
