@@ -1,0 +1,17 @@
+.env
+.venv*/
+.runtime/
+.airflow/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.db
+*.db-*
+*.sqlite*
+*.pkl
+*.joblib
+catboost_info/
+logs.log
+runtime/
+data/*.csv
+reports/screenshots/full/

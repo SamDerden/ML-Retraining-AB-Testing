@@ -1,0 +1,6 @@
+{
+  "drift_threshold": 0.2,
+  "min_batch": 200,
+  "psi_bins": 10,
+  "monitor_features": ["AGE", "LIMIT_BAL", "PAY_0", "BILL_AMT1"]
+}

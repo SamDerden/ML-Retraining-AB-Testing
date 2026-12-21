@@ -1,0 +1,52 @@
+name: ml-retraining-ab
+x-common: &common
+  image: ml-retraining-ab:local
+  build: .
+  env_file: .env
+  environment:
+    MLFLOW_TRACKING_URI: http://mlflow:5000
+    DATA_DIR: /app/runtime/data
+    REPORT_DIR: /app/reports/metrics
+    AB_DB_PATH: /app/runtime/ab.sqlite
+    AIRFLOW_HOME: /app/runtime/airflow
+    AIRFLOW_BIN: /opt/airflow/bin/airflow
+  volumes:
+    - ./runtime:/app/runtime
+    - ./reports:/app/reports
+services:
+  mlflow:
+    <<: *common
+    command: >-
+      /opt/ml/bin/mlflow server --host 0.0.0.0 --port 5000 --workers 2
+      --backend-store-uri sqlite:////app/runtime/mlflow.sqlite
+      --serve-artifacts --artifacts-destination /app/runtime/artifacts
+    ports: ["127.0.0.1:5000:5000"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:5000/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 25
+  airflow:
+    <<: *common
+    command: ["bash", "scripts/airflow-compose.sh"]
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    ports: ["127.0.0.1:8080:8080"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 20
+  flask:
+    <<: *common
+    command: ["bash", "-lc", "exec /opt/ml/bin/waitress-serve --listen=0.0.0.0:8000 --call api.app:create_app"]
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 20

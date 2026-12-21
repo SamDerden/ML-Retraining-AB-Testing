@@ -1,0 +1,42 @@
+name: Проверка MLOps
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: 2
+      OPENBLAS_NUM_THREADS: 2
+      MKL_NUM_THREADS: 2
+      MPLBACKEND: Agg
+      AB_ADMIN_TOKEN: local-ci-only-token
+      AB_LOG_SECRET: separate-local-ci-only-identifier-key
+      AIRFLOW_HOME: ${{ github.workspace }}/.airflow
+      ML_PYTHON: ${{ github.workspace }}/.ml/bin/python
+      AIRFLOW_BIN: ${{ github.workspace }}/.af/bin/airflow
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Раздельные окружения
+        run: |
+          python -m venv .ml
+          .ml/bin/pip install -r requirements-ml.txt
+          python -m venv .af
+          .af/bin/pip install apache-airflow==2.10.5 --constraint https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.11.txt
+      - name: Тесты, DAG и A/B через HTTP
+        run: bash scripts/native-integration.sh
+      - name: Результаты эксперимента
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: credit-evidence
+          path: |
+            reports/metrics/*.json
+            reports/metrics/*.csv
+            reports/figures/*.png
+            runtime/ci-*.log
+          if-no-files-found: warn

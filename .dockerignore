@@ -1,0 +1,10 @@
+.git
+.env
+.venv*
+.runtime
+.airflow
+runtime
+reports
+**/__pycache__
+.pytest_cache
+logs.log
